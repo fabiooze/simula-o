@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalho de Física - Gravidade</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    }
+    header {
+      background: rgba(0,0,0,0.5);
+      text-align: center;
+      padding: 2rem;
+    }
+    header h1 {
+      font-size: 3rem;
+      color: #ffcc00;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+    }
+    h2 {
+      color: #ffcc00;
+      margin-top: 1.5rem;
+    }
+    p {
+      margin: 1rem 0;
+      text-align: justify;
+    }
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin: 1rem 0;
+    }
+    .simulation {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      background: #0b1e3b;
+      border-radius: 10px;
+      margin-top: 2rem;
+      overflow: hidden;
+    }
+    .ball {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: #ffcc00;
+      border-radius: 50%;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .controls {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    button {
+      background-color: #ffcc00;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      margin: 0.3rem;
+      font-weight: bold;
+      border-radius: 5px;
+      color: #000;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e6b800;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      background-color: rgba(0,0,0,0.4);
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gravidade</h1>
+    <p>Trabalho de Física - Detalhado e Interativo</p>
+  </header>
+
+  <div class="container">
+    <h2>O que é Gravidade?</h2>
+    <p>A gravidade é uma força fundamental da natureza que atrai objetos com massa entre si. Ela é responsável por manter os planetas em órbita ao redor do Sol, pela formação das estrelas e galáxias e por tudo que vemos no Universo estar unido.</p>
+
+    <h2>História e Descoberta</h2>
+    <p>A ideia da gravidade como força foi popularizada por Isaac Newton no século XVII. A famosa história conta que Newton estava sentado debaixo de uma macieira quando uma maçã caiu. Esse evento o levou a pensar sobre a força que puxava a maçã em direção ao solo.</p>
+
+    <h2>Leis de Newton e Gravidade</h2>
+    <p>Newton formulou a Lei da Gravitação Universal:</p>
+    <p style="text-align: center; font-size: 1.2rem;"><strong>F = G × (m₁ × m₂) / d²</strong></p>
+    <p>Onde:<br>
+      F = força gravitacional<br>
+      G = constante gravitacional<br>
+      m₁ e m₂ = massas dos corpos<br>
+      d = distância entre os centros de massa</p>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Gravity_law.svg/800px-Gravity_law.svg.png" alt="Lei da Gravidade - Fórmula de Newton">
+
+    <h2>Gravidade e o Espaço</h2>
+    <p>No espaço, a gravidade mantém planetas em órbita, guia a trajetória de satélites e influencia as marés aqui na Terra. Sem gravidade, o Universo seria um grande caos de partículas dispersas.</p>
+
+    <h2>Simulação da Gravidade</h2>
+    <p>Abaixo temos uma simulação simples para demonstrar como um objeto cai devido à força da gravidade. Você pode Pausar ou Reiniciar a animação:</p>
+
+    <div class="simulation" id="simArea">
+      <div class="ball" id="ball"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="pause()">Pausar</button>
+      <button onclick="restart()">Reiniciar</button>
+    </div>
+
+  </div>
+
+  <footer>
+    Trabalho elaborado por [Seu Nome] - Professor(a): [Nome do(a) Professor(a)] - 2025
+  </footer>
+
+  <script>
+    const ball = document.getElementById('ball');
+    const simArea = document.getElementById('simArea');
+    let position = 0;
+    let velocity = 0;
+    const gravity = 0.5;
+    let animation;
+
+    function fall() {
+      velocity += gravity;
+      position += velocity;
+
+      if (position + ball.clientHeight >= simArea.clientHeight) {
+        position = simArea.clientHeight - ball.clientHeight;
+        velocity *= -0.7;
+      }
+
+      ball.style.top = position + 'px';
+      animation = requestAnimationFrame(fall);
+    }
+
+    function pause() {
+      cancelAnimationFrame(animation);
+    }
+
+    function restart() {
+      cancelAnimationFrame(animation);
+      position = 0;
+      velocity = 0;
+      ball.style.top = position + 'px';
+      animation = requestAnimationFrame(fall);
+    }
+
+    animation = requestAnimationFrame(fall);
+  </script>
+
+</body>
+</html>
